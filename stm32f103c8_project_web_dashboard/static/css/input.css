@@ -3,11 +3,95 @@
 
 @variant dark (&:where(.dark, .dark *));
 
-@theme {
-    --color-brand: #3b82f6;
-    --font-sans: "Inter", sans-serif;
-    --font-mono: "Fira Code", monospace;
+/* ============================================================
+   DESIGN TOKENS - theo DESIGN.md (Supabase, awesome-design-md)
+   DESIGN.md chi mo ta nen sang; theme toi dung lai thang mau night/ink.
+   Mau khong co trong DESIGN.md: danger (accent-tomato chinh do sang de
+   chu nho du tuong phan) va cac vien/nen toi #2e2e2e, #454545.
+   ============================================================ */
+:root {
+    --canvas: #fafafa;
+    --surface: #ffffff;
+    --ink: #171717;
+    --ink-mute: #707070;
+    --hairline: #dfdfdf;
+    --hairline-strong: #c7c7c7;
+    --danger: #c91b00;
+    --danger-soft: #fff0ed;
 }
+
+.dark {
+    --canvas: #171717;
+    --surface: #1c1c1c;
+    --ink: #ffffff;
+    --ink-mute: #9a9a9a;
+    --hairline: #2e2e2e;
+    --hairline-strong: #454545;
+    --danger: #ff7a63;
+    --danger-soft: #35201c;
+}
+
+@theme inline {
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-ink: var(--ink);
+    --color-ink-mute: var(--ink-mute);
+    --color-hairline: var(--hairline);
+    --color-hairline-strong: var(--hairline-strong);
+    --color-danger: var(--danger);
+    --color-danger-soft: var(--danger-soft);
+    --color-primary: #3ecf8e;
+    --color-primary-deep: #24b47e;
+    --color-warn: #ffdb13;
+    --color-night: #1c1c1c;
+    --color-night-line: #2e2e2e;
+    --color-night-mute: #9a9a9a;
+    --color-night-danger: #ff7a63;
+    --color-on-dark: #ffffff;
+    --font-sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@layer base {
+    :focus-visible {
+        outline: 2px solid var(--color-primary-deep);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex items-center justify-center h-9 px-4 rounded-md text-sm font-medium cursor-pointer transition-colors;
+    }
+
+    .btn-primary {
+        @apply bg-primary text-[#171717] hover:bg-primary-deep;
+    }
+
+    .btn-outline {
+        @apply bg-surface border border-hairline-strong hover:bg-hairline;
+    }
+
+    .stat-value {
+        @apply my-1 text-[22px] sm:text-[28px] leading-tight font-medium tracking-[-0.42px] tabular-nums;
+    }
+
+    .stat-unit {
+        @apply text-sm font-normal tracking-normal text-ink-mute;
+    }
+}
+
+.custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #707070 transparent;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.terminal-line { animation: slideIn 0.2s ease-out; }
 
 /* ============================================================
    TOAST CANH BAO AI
@@ -30,15 +114,13 @@
 #toast-anomaly {
     display: none;
     pointer-events: auto;
-    min-width: 300px;
-    max-width: 400px;
+    width: min(360px, calc(100vw - 2rem));
     padding: 0.875rem 1rem;
-    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
-    color: #ffffff;
-    border-radius: 0.75rem;
-    border-left: 4px solid #7f1d1d;
-    box-shadow: 0 20px 25px -5px rgba(220, 38, 38, 0.35),
-        0 8px 10px -6px rgba(220, 38, 38, 0.3);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 8px;
+    border: 1px solid var(--danger);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.12);
     opacity: 0;
     transform: translateX(120%);
 }
@@ -71,9 +153,10 @@
     justify-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    background: rgba(255, 255, 255, 0.25);
+    background: var(--danger-soft);
+    color: var(--danger);
     border-radius: 50%;
-    font-weight: 700;
+    font-weight: 500;
     font-size: 0.875rem;
     line-height: 1;
 }
@@ -84,18 +167,15 @@
 }
 
 .toast-title {
-    font-weight: 700;
-    font-size: 0.8125rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-weight: 500;
+    font-size: 0.875rem;
     margin: 0;
     line-height: 1.2;
 }
 
 .toast-message {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     margin: 0.25rem 0 0 0;
-    opacity: 0.95;
     line-height: 1.4;
     word-break: break-word;
 }
@@ -104,7 +184,7 @@
     flex-shrink: 0;
     background: transparent;
     border: none;
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--ink-mute);
     font-size: 1.25rem;
     line-height: 1;
     cursor: pointer;
@@ -114,7 +194,7 @@
 }
 
 .toast-close:hover {
-    color: #ffffff;
+    color: var(--ink);
 }
 
 @keyframes toastSlideIn {

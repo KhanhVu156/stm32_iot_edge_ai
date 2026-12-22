@@ -65,7 +65,7 @@ cd web_dashboard
 
 ### 5. Minh chứng
 
-* **Giao diện:** Web Dashboard có Dark/Light mode, cập nhật trạng thái thời gian thực qua Socket.IO. Có nút điều khiển START/STOP từ xa. Thẻ nhiệt độ tự động đổi màu đỏ, nhấp nháy icon cảnh báo và bật **toast gradient đỏ trượt vào từ góc trên phải** mỗi khi AI phát hiện bất thường. Toast tự ẩn sau 5 giây.
+* **Giao diện:** Web Dashboard có Dark/Light mode, cập nhật trạng thái thời gian thực qua Socket.IO. Có nút điều khiển START/STOP từ xa. Thẻ nhiệt độ tự động đổi màu đỏ, nhấp nháy icon cảnh báo và bật **toast viền đỏ trượt vào từ góc trên phải** mỗi khi AI phát hiện bất thường. Toast tự ẩn sau 5 giây.
 * **Hiệu năng:** Tốc độ phản hồi UART < 100ms nhờ Ring Buffer và Ngắt phần cứng trực tiếp trên thanh ghi. Khi test qua Gateway (delay 20ms/byte), không mất ký tự ở 115200 baud. Khi gõ tay trên TEP Serial Monitor của Proteus, thỉnh thoảng mất một ký tự do ORE — đây là giới hạn vật lý của bộ mô phỏng, xem mục "Giới hạn".
 * **Mã nguồn:** Tổ chức theo kiến trúc Module (BSP, App, Core) rõ ràng, Makefile tùy chỉnh cho Windows/Linux.
 
@@ -98,7 +98,7 @@ Dữ liệu UART đi theo một trong hai đường. Ở chế độ local, `app
 * **Dark/Light Mode:** Chuyển đổi giao diện mượt mà, lưu trạng thái vào `localStorage` của trình duyệt, toggle không reload trang.
 * **Custom Toggle Switch:** Thiết kế nút gạt iOS-style để bật/tắt 8 thiết bị LED trực quan, kèm cơ chế khóa 300ms sau mỗi lần bấm để tránh user spam click làm loạn trạng thái checkbox.
 * **Realtime Warning:** Thẻ nhiệt độ chuyển sang màu đỏ, nhấp nháy và hiện icon Tam giác cảnh báo khi AI phát hiện bất thường.
-* **Toast cảnh báo AI:** Gradient đỏ, trượt vào từ phải trong 350ms, tự ẩn sau 5 giây. Khi anomaly kéo dài, mỗi log mới refresh timer thay vì stack nhiều toast. User bấm nút X thì snooze 10 giây — tránh toast nhấp nháy liên tục trong lúc chờ nhiệt độ hạ.
+* **Toast cảnh báo AI:** Viền đỏ, trượt vào từ phải trong 350ms, tự ẩn sau 5 giây. Khi anomaly kéo dài, mỗi log mới refresh timer thay vì stack nhiều toast. User bấm nút X thì snooze 10 giây — tránh toast nhấp nháy liên tục trong lúc chờ nhiệt độ hạ.
 
 ---
 
@@ -205,7 +205,7 @@ pip install -r requirements.txt
 
 ### Bước 3: Build giao diện Tailwind CSS
 
-Dự án không dùng CDN cho CSS nội bộ. Mỗi lần sửa `index.html` hoặc `input.css`, phải build lại `output.css`:
+Dự án không dùng CDN cho CSS nội bộ. Màu, font và component theo `DESIGN.md` (phong cách Supabase, lấy từ [awesome-design-md](https://github.com/VoltAgent/awesome-design-md)); token khai báo ở đầu `input.css`. Mỗi lần sửa `index.html` hoặc `input.css`, phải build lại `output.css`:
 
 ```cmd
 cd web_dashboard
